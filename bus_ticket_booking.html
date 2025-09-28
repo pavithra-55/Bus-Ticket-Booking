@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Ticket Booking</title>
+    <link rel="stylesheet" href="css/style.css">
+    
+</head>
+<body>
+    <div class="wrap">
+        <header>
+            <img src="data:image/svg+xml;utf8,
+            <svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'>
+            <circle cx='20' cy='20' r='20' fill='%230b63d6'/>
+            <text x='50%' y='50%' font-size='18' fill='white' text-anchor='middle' 
+                    font-family='Arial' font-weight='700' dominant-baseline='middle'>B</text>
+            </svg>" alt="Logo" width="40">
+            <div>
+                <h1>Simple Bus Ticket Booking</h1>
+                <div style="color: gray;font-size: 13px;">HTML • CSS • JavaScript</div>
+            </div>
+        </header>
+
+        <div class="grid">
+            <div class="card">
+                <form id="bookingForm">
+                    <div class="row">
+                        <div>
+                            <label for="from">From</label>
+                            <select name="from" id="from">
+                                <option value="">--Select--</option>
+                                <option value="City A">City A</option>
+                                <option value="City B">City B</option>
+                                <option value="City C">City C</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="to">To</label>
+                            <select name="to" id="to">
+                                <option value="">--Select--</option>
+                                <option value="City A">City A</option>
+                                <option value="City B">City B</option>
+                                <option value="City C">City C</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row" style="margin-top:12px">
+                        <div>
+                            <label>Date</label>
+                            <!-- <input type="date" id="date" required /> -->
+                            <input type="date" id="date" required min="">
+                        </div>
+                        <div>
+                            <label>Time</label>
+                            <select id="time">
+                                <option>06:00 AM</option>
+                                <option>09:30 AM</option>
+                                <option>02:15 PM</option>
+                                <option>07:00 PM</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="margin-top:12px">
+                        <label>Seats</label>
+                        <div style="display:flex;gap:8px;align-items:center">
+                            <input type="number" id="seats" min="1" max="6" value="1" style="width:110px" />
+                            <div class="small" style="color:var(--muted)">Max 6 seats</div>
+                        </div>
+                    </div>
+
+                    <div class="passenger-list" id="passengerList"></div>
+
+                    <div style="display:flex;gap:10px;margin-top:14px">
+                        <button type="button" class="btn" id="calculateBtn">Calculate Fare</button>
+                        <button type="submit" class="btn secondary">Book & Generate Ticket</button>
+                    </div>
+
+                    <div style="margin-top:10px;color:var(--muted);font-size:13px">This demo stores nothing on a server. It only creates a printable ticket in the browser.</div>
+                </form>
+            </div>
+
+            <div class="summary card">
+                <div class="fare">Estimated Fare: <span id="fareAmount">₹0</span></div>
+
+                <div class="ticket-preview" id="ticketPreview">
+                    <div style="display:flex;justify-content:space-between;align-items:center">
+                        <div>
+                            <div class="tag">Operator</div>
+                            <div class="title">BlueLine Travels</div>
+                        </div>
+                        <div class="tag">PNR: <span id="pnr">—</span></div>
+                    </div>
+                    
+                    <div class="ticket" id="ticket" style="margin-top:12px;display:none">
+                        <div style="display:flex;justify-content:space-between;align-items:center">
+                            <div>
+                                <div class="title" id="t-route">City A → City B</div>
+                                <div class="tag" id="t-date">Date</div>
+                            </div>
+                            <div style="text-align:right">
+                                <div class="tag" id="t-time">Time</div>
+                                <div style="margin-top:8px" class="qr" aria-hidden="true"></div>
+                            </div>
+                        </div>
+
+                        <div class="meta" style="margin-top:12px">
+                            <div>
+                                <div class="tag">Seats</div>
+                                <div id="t-seats">1</div>
+                            </div>
+                            <div>
+                                <div class="tag">Fare</div>
+                                <div id="t-fare">₹0</div>
+                            </div>
+                        </div>
+
+                        <ul class="passengers-list" id="t-passengers"></ul>
+
+                        <div style="text-align:right;margin-top:12px">
+                            <button class="btn" id="printBtn">Print Ticket</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <footer>
+            Tip: Try changing seats to see passenger input fields generated. Click Print to print or save as PDF.
+        </footer>
+    </div>
+<script src="js/script.js"></script>
+</body>
+</html>

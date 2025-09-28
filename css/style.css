@@ -1,0 +1,159 @@
+:root{
+    --accent:#0e85ca;
+    --muted:#837d7d;
+    --card:#ffffff;
+}
+*{
+    box-sizing: border-box;
+    font-family:Verdana, Geneva, Tahoma, sans-serif;
+}
+body{
+    background: linear-gradient(180deg, #f6f9ff 0%, #fff 60%);
+    margin: 0;
+    padding: 32px;
+    color: #111
+}
+.wrap {
+    max-width: 920px;
+    margin: 0 auto
+}
+header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px
+}
+header h1 {
+    font-size: 20px;
+    margin: 0
+}
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 20px
+}
+
+/* form card */
+.card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: 0 6px 20px rgba(9, 30, 66, 0.06)
+}
+label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 8px;
+    color: var(--muted)
+}
+select,
+input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #e6e9ef;
+    font-size: 14px
+}
+.row {
+    display: flex;
+    gap: 12px
+}
+.row>* {
+    flex: 1
+}
+.btn {
+    background: var(--accent);
+    color: white;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer
+}
+.btn.secondary {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid rgba(11, 99, 214, 0.12)
+}
+.small {
+    font-size: 13px
+}
+
+/* dynamic passenger list */
+.passenger-list {
+    margin-top: 8px;
+    display: grid;
+    gap: 10px
+}
+.passenger {
+    display: flex;
+    gap: 8px;
+    align-items: center
+}
+.passenger input {
+    flex: 1
+}
+
+/* summary & ticket preview */
+.summary {
+    display: flex;
+    flex-direction: column;
+    gap: 12px
+}
+.fare {
+    font-size: 18px;
+    font-weight: 700
+}
+.ticket-preview {
+    padding: 14px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #f8fbff, #ffffff);
+    border: 1px solid #e6eefc
+}
+.ticket {
+    background: white;
+    padding: 14px;
+    border-radius: 8px;
+    box-shadow: 0 6px 20px rgba(9, 30, 66, 0.06)
+}
+.ticket .title {
+    font-weight: 700;
+    color: var(--accent)
+}
+.ticket .meta {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px
+}
+.tag {
+    font-size: 12px;
+    color: var(--muted)
+}
+.passengers-list {
+    margin-top: 10px
+}
+.passengers-list li {
+    font-size: 14px;
+    margin: 4px 0
+}
+.qr {
+    width: 78px;
+    height: 78px;
+    background: repeating-linear-gradient(45deg, #111 0 6px, #fff 6px 12px);
+    display: inline-block;
+    border-radius: 6px
+}
+
+footer {
+    margin-top: 18px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px
+}
+
+/* Media Query */
+@media (max-width:880px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
